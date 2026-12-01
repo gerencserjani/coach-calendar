@@ -121,6 +121,7 @@ describe('BookingsService (integration)', () => {
       clientEmail: 'client@example.com',
       clientPhone: '+36301234567',
       locale: 'en',
+      termsAccepted: true,
       ...overrides,
     };
   }

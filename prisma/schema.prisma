@@ -158,6 +158,12 @@ model Booking {
   /// only for bookings predating this column or the rare non-browser
   /// caller with neither header.
   originUrl          String?
+  /// When the client ticked the ÁSZF/Adatkezelési tájékoztató consent
+  /// checkbox at booking time (see BookingsService.create()). Null only for
+  /// bookings predating this column -- every booking created once the
+  /// frontend ships the checkbox is required to have it (see
+  /// CreateBookingDto.termsAccepted).
+  termsAcceptedAt    DateTime?
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
 

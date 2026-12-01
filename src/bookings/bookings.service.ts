@@ -146,6 +146,7 @@ export class BookingsService {
           clientNote: dto.clientNote,
           locale: dto.locale,
           originUrl,
+          termsAcceptedAt: new Date(),
           manageToken: nanoid(MANAGE_TOKEN_LENGTH),
         },
         include: BOOKING_INCLUDE,

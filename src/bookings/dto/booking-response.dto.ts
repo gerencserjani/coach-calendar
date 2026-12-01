@@ -40,6 +40,7 @@ export class BookingResponseDto {
   googleEventId!: string | null;
   meetLink!: string | null;
   originUrl!: string | null;
+  termsAcceptedAt!: Date | null;
   createdAt!: Date;
   updatedAt!: Date;
   eventType!: EventTypeResponseDto;
