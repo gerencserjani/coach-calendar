@@ -62,6 +62,7 @@
   "errors.bookingNotFound": "A foglalás nem található.",
   "errors.eventTypeNotFound": "A szolgáltatás nem található.",
   "errors.locationNotOffered": "Ez a szolgáltatás nem kínálja a kiválasztott helyszínt.",
+  "errors.googleMeetNotConnected": "A Google Meet jelenleg nem elérhető. Kérjük, válasszon másik helyszínt.",
   "errors.invalidStartAt": "Érvénytelen időpont.",
   "errors.pastStartAt": "Múltbeli időpont nem foglalható.",
   "errors.bookingNotActive": "Ez a foglalás már nem aktív.",

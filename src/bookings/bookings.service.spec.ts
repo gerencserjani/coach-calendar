@@ -17,6 +17,7 @@ import type {
   GoogleCalendarService,
   MeetEventResult,
 } from '../google/google-calendar.service.js';
+import type { GoogleOAuthService } from '../google/google-oauth.service.js';
 import { I18nService } from '../i18n/i18n.service.js';
 import type { NotificationJobsService } from '../jobs/notification-jobs.service.js';
 import type { PrismaService } from '../prisma/prisma.service.js';
@@ -51,6 +52,17 @@ function fakeNotificationJobsService(): jest.Mocked<NotificationJobsService> {
   } as unknown as jest.Mocked<NotificationJobsService>;
 }
 
+// Connected by default -- the existing GOOGLE_MEET tests below book a coach
+// who hasn't explicitly gone through the OAuth flow, so this keeps them
+// passing; the "not connected" case is covered by its own dedicated test.
+function fakeGoogleOAuthService(
+  connected = true,
+): jest.Mocked<GoogleOAuthService> {
+  return {
+    status: jest.fn().mockResolvedValue({ connected }),
+  } as unknown as jest.Mocked<GoogleOAuthService>;
+}
+
 describe('BookingsService (integration)', () => {
   const prisma = testPrisma as unknown as PrismaService;
   const availabilityService = new AvailabilityService(prisma);
@@ -58,6 +70,7 @@ describe('BookingsService (integration)', () => {
   const i18nService = new I18nService();
 
   let googleCalendarService: jest.Mocked<GoogleCalendarService>;
+  let googleOAuthService: jest.Mocked<GoogleOAuthService>;
   let notificationJobsService: jest.Mocked<NotificationJobsService>;
   let service: BookingsService;
   let coach: Coach;
@@ -94,12 +107,14 @@ describe('BookingsService (integration)', () => {
     });
 
     googleCalendarService = fakeGoogleCalendarService();
+    googleOAuthService = fakeGoogleOAuthService();
     notificationJobsService = fakeNotificationJobsService();
     service = new BookingsService(
       prisma,
       availabilityService,
       settingsService,
       googleCalendarService,
+      googleOAuthService,
       notificationJobsService,
       i18nService,
     );
@@ -184,6 +199,15 @@ describe('BookingsService (integration)', () => {
       await expect(
         service.create(createDto({ location: LocationType.IN_PERSON })),
       ).rejects.toThrow(BadRequestException);
+    });
+
+    it("throws BadRequestException for a GOOGLE_MEET booking when the coach hasn't connected Google Calendar", async () => {
+      googleOAuthService.status.mockResolvedValue({ connected: false });
+
+      await expect(
+        service.create(createDto({ location: LocationType.GOOGLE_MEET })),
+      ).rejects.toThrow(BadRequestException);
+      expect(notificationJobsService.enqueue).not.toHaveBeenCalled();
     });
 
     it('throws BadRequestException for a time in the past', async () => {
