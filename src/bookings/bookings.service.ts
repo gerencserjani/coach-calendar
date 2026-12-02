@@ -18,6 +18,7 @@ import {
   type Coach,
 } from '@prisma/client';
 import { GoogleCalendarService } from '../google/google-calendar.service.js';
+import { GoogleOAuthService } from '../google/google-oauth.service.js';
 import { I18nService } from '../i18n/i18n.service.js';
 import { NotificationJobsService } from '../jobs/notification-jobs.service.js';
 import type { BookingWithRelations } from '../notifications/notifications.service.js';
@@ -47,6 +48,7 @@ export class BookingsService {
     private readonly availabilityService: AvailabilityService,
     private readonly settingsService: SettingsService,
     private readonly googleCalendarService: GoogleCalendarService,
+    private readonly googleOAuthService: GoogleOAuthService,
     private readonly notificationJobsService: NotificationJobsService,
     private readonly i18n: I18nService,
   ) {}
@@ -104,6 +106,16 @@ export class BookingsService {
       throw new BadRequestException(
         this.i18n.t('errors.locationNotOffered', dto.locale),
       );
+    }
+    if (dto.location === LocationType.GOOGLE_MEET) {
+      const { connected } = await this.googleOAuthService.status(
+        eventType.coachId,
+      );
+      if (!connected) {
+        throw new BadRequestException(
+          this.i18n.t('errors.googleMeetNotConnected', dto.locale),
+        );
+      }
     }
 
     const settings = await this.settingsService.get(eventType.coachId);
