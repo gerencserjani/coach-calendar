@@ -1,3 +1,9 @@
+## [1.30.1](https://github.com/gerencserjani/coach-calendar/compare/v1.30.0...v1.30.1) (2026-12-02)
+
+### Bug Fixes
+
+- reject GOOGLE_MEET bookings when the coach hasn't connected Google Calendar ([9697c8e](https://github.com/gerencserjani/coach-calendar/commit/9697c8e2346843011492dc20ab34e539b265e70a))
+
 # [1.30.0](https://github.com/gerencserjani/coach-calendar/compare/v1.29.0...v1.30.0) (2026-10-29)
 
 ### Features
