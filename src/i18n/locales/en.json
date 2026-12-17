@@ -62,6 +62,7 @@
   "errors.bookingNotFound": "Booking not found.",
   "errors.eventTypeNotFound": "Event type not found.",
   "errors.locationNotOffered": "This event type does not offer the selected location.",
+  "errors.googleMeetNotConnected": "Google Meet is not available right now. Please choose a different location.",
   "errors.invalidStartAt": "Invalid start time.",
   "errors.pastStartAt": "Cannot book a time in the past.",
   "errors.bookingNotActive": "This booking is not active.",
