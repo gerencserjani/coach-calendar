@@ -1,3 +1,9 @@
+# [1.31.0](https://github.com/gerencserjani/coach-calendar/compare/v1.30.1...v1.31.0) (2026-12-17)
+
+### Features
+
+- require ÁSZF/privacy consent on booking creation ([ae6ebcd](https://github.com/gerencserjani/coach-calendar/commit/ae6ebcd8deee9a2f66e3e08b7ce018f7e943f80e))
+
 ## [1.30.1](https://github.com/gerencserjani/coach-calendar/compare/v1.30.0...v1.30.1) (2026-12-02)
 
 ### Bug Fixes
