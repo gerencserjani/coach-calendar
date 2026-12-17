@@ -1,4 +1,5 @@
 import {
+  Equals,
   IsEmail,
   IsEnum,
   IsIn,
@@ -39,4 +40,11 @@ export class CreateBookingDto {
 
   @IsIn(['hu', 'en'])
   locale!: string;
+
+  // Must be literally `true` -- the client has to have actually ticked the
+  // ÁSZF/Adatkezelési tájékoztató consent checkbox, not just send any
+  // boolean. See BookingsService.create(), which stamps this as
+  // termsAcceptedAt.
+  @Equals(true)
+  termsAccepted!: boolean;
 }
